@@ -29,7 +29,7 @@ export default function ProductListPage() {
         const stock = Number(product.stock)
         return filter === 'all'
           || (filter === 'available' && stock > 0)
-          || (filter === 'low-stock' && stock > 0 && stock <= 5)
+          || (filter === 'low-stock' && stock > 0 && stock <= 20)
       })
       .sort((first, second) => {
         if (sort === 'price-low') return Number(first.price) - Number(second.price)

@@ -21,6 +21,9 @@ export async function request(baseUrl, path, {
   body,
   token,
 } = {}) {
+  const storedToken = window.localStorage.getItem('token') ?? ''
+  const activeToken = token ?? storedToken
+  const hadToken = Boolean(activeToken)
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
   const url = `${baseUrl.replace(/\/+$/, '')}/${path.replace(/^\/+/, '')}`
@@ -32,7 +35,7 @@ export async function request(baseUrl, path, {
       headers: {
         Accept: 'application/json',
         ...(body !== undefined && !isFormData ? { 'Content-Type': 'application/json' } : {}),
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(activeToken ? { Authorization: `Bearer ${activeToken}` } : {}),
       },
       body: body !== undefined ? (isFormData ? body : JSON.stringify(body)) : undefined,
       signal: controller.signal,
@@ -53,6 +56,11 @@ export async function request(baseUrl, path, {
     }
 
     if (!response.ok) {
+      if (response.status === 401 && hadToken) {
+        window.dispatchEvent(new CustomEvent('auth:unauthorized', {
+          detail: { hadToken },
+        }))
+      }
       throw new ApiError(payload?.message ?? `Permintaan gagal (${response.status})`, {
         status: response.status,
         errors: payload?.errors ?? null,

@@ -8,6 +8,11 @@ export default defineConfig(({ mode }) => {
     plugins: [react()],
     server: {
       proxy: {
+        '/api/auth': {
+          target: env.VITE_PRODUCT_API_URL || 'http://localhost:8080',
+          changeOrigin: true,
+          rewrite: (path) => path.replace(/^\/api\/auth/, '/auth'),
+        },
         '/api/product': {
           target: env.VITE_PRODUCT_API_URL || 'http://localhost:8080',
           changeOrigin: true,

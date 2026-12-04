@@ -79,16 +79,19 @@ export default function CartPage() {
             <div className="cart-items">
               {cart.data.items.map((item) => {
                 const product = productById.get(Number(item.product_id))
+                const productName = product?.name ?? item.product_name ?? `Produk #${item.product_id}`
+                const productPrice = product?.price ?? item.price
+                const productImage = product?.image ?? item.image
                 return (
                   <article className="cart-item" key={item.id}>
                     <div className="cart-item-image">
-                      {product && getImageSource(product.image)
-                        ? <img src={getImageSource(product.image)} alt="" />
+                      {getImageSource(productImage)
+                        ? <img src={getImageSource(productImage)} alt={productName} />
                         : <span aria-hidden="true">✳</span>}
                     </div>
                     <div className="cart-item-info">
-                      <strong>{product?.name ?? `Produk #${item.product_id}`}</strong>
-                      <span>{product ? formatPrice(product.price) : 'Harga tidak tersedia'}</span>
+                      <strong>{productName}</strong>
+                      <span>{productPrice ? formatPrice(productPrice) : 'Harga tidak tersedia'}</span>
                       <button
                         type="button"
                         className="text-button remove-button"
@@ -117,7 +120,9 @@ export default function CartPage() {
                       >+</button>
                     </div>
                     <strong className="cart-item-subtotal">
-                      {product ? formatPrice(Number(product.price) * Number(item.quantity)) : '—'}
+                      {productPrice
+                        ? formatPrice(Number(productPrice) * Number(item.quantity))
+                        : '—'}
                     </strong>
                   </article>
                 )

@@ -16,7 +16,7 @@ export default function ProductCard({ product, index = 0, quantityInCart = 0, bu
         {image
           ? <img src={image} alt={product.name} />
           : <span className="image-placeholder" aria-hidden="true">{['✳', '◌', '❋', '✿'][index % 4]}</span>}
-        {stock > 0 && stock <= 5 && <span className="product-badge">Stok terbatas</span>}
+        {stock > 0 && stock <= 20 && <span className="product-badge">Stok terbatas</span>}
         {stock === 0 && <span className="product-badge sold-out">Habis</span>}
         <span className="product-open" aria-hidden="true">↗</span>
       </Link>
@@ -36,7 +36,13 @@ export default function ProductCard({ product, index = 0, quantityInCart = 0, bu
           onClick={() => onAdd(product)}
         >
           {busy ? 'Menambahkan...' : canAdd ? 'Tambah ke keranjang' : 'Stok tidak tersedia'}
-          <span aria-hidden="true">+</span>
+          {canAdd && (
+            <svg className="add-button-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 5h2l2.2 10.1a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 9H6" />
+              <circle cx="9.5" cy="20" r="1.2" />
+              <circle cx="17.5" cy="20" r="1.2" />
+            </svg>
+          )}
         </button>
       </div>
     </article>

@@ -10,6 +10,10 @@ import ProductListPage from './pages/ProductListPage.jsx'
 import ProductManagementPage from './pages/ProductManagementPage.jsx'
 import ProductFormPage from './pages/ProductFormPage.jsx'
 import StartingPage from './pages/StartingPage.jsx'
+import AuthProvider from './context/AuthProvider.jsx'
+import LoginPage from './pages/LoginPage.jsx'
+import RequireAuth from './components/RequireAuth.jsx'
+import RegisterPage from './pages/RegisterPage.jsx'
 
 function Toast() {
   const { notice, setNotice } = useStore()
@@ -25,13 +29,7 @@ function Toast() {
 }
 
 function Storefront() {
-  const {
-    cartQuantity,
-    userId,
-    changeUserId,
-    notice,
-    setNotice,
-  } = useStore()
+  const { cartQuantity, notice, setNotice } = useStore()
 
   useEffect(() => {
     if (!notice) return undefined
@@ -43,18 +41,18 @@ function Storefront() {
     <div className="app-shell">
       <AppHeader
         cartQuantity={cartQuantity}
-        userId={userId}
-        onUserChange={changeUserId}
       />
       <main>
         <Routes>
-          <Route path="/" element={<ProductListPage />} />
-          <Route path="/products/:productId" element={<ProductDetailPage />} />
-          <Route path="/manage/products" element={<ProductManagementPage />} />
-          <Route path="/manage/products/new" element={<ProductFormPage />} />
-          <Route path="/manage/products/:productId/edit" element={<ProductFormPage />} />
-          <Route path="/cart" element={<CartPage />} />
-          <Route path="/orders" element={<OrdersPage />} />
+          <Route path="/" element={<RequireAuth><ProductListPage /></RequireAuth>} />
+          <Route path="/products/:productId" element={<RequireAuth><ProductDetailPage /></RequireAuth>} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/manage/products" element={<RequireAuth roles={['admin', 'seller']}><ProductManagementPage /></RequireAuth>} />
+          <Route path="/manage/products/new" element={<RequireAuth roles={['admin', 'seller']}><ProductFormPage /></RequireAuth>} />
+          <Route path="/manage/products/:productId/edit" element={<RequireAuth roles={['admin', 'seller']}><ProductFormPage /></RequireAuth>} />
+          <Route path="/cart" element={<RequireAuth><CartPage /></RequireAuth>} />
+          <Route path="/orders" element={<RequireAuth><OrdersPage /></RequireAuth>} />
           <Route path="*" element={<StartingPage />} />
         </Routes>
       </main>
@@ -73,8 +71,10 @@ function Storefront() {
 
 export default function App() {
   return (
-    <StoreProvider>
-      <Storefront />
-    </StoreProvider>
+    <AuthProvider>
+      <StoreProvider>
+        <Storefront />
+      </StoreProvider>
+    </AuthProvider>
   )
 }

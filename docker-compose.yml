@@ -3,8 +3,6 @@ services:
     build:
       context: ./product-service
       dockerfile: Dockerfile
-    ports:
-      - "3000:3000"
     environment:
       DB_HOST: product-db
       DB_USER: appuser
@@ -25,8 +23,6 @@ services:
     build:
       context: ./cart-service
       dockerfile: Dockerfile
-    ports:
-      - "3001:3001"
     environment:
       APP_NAME: cart-service
       APP_ENV: local
@@ -49,8 +45,6 @@ services:
     build:
       context: ./order-service
       dockerfile: Dockerfile
-    ports:
-      - "3003:3003"
     environment:
       APP_NAME: order-service
       APP_ENV: local
@@ -79,8 +73,6 @@ services:
     build:
       context: ./review-service
       dockerfile: Dockerfile
-    ports:
-      - "3002:3002"
     environment:
       HOST: 0.0.0.0
       PORT: 3002
@@ -106,6 +98,9 @@ services:
       CART_URL: http://cart-service:3001
       REVIEW_URL: http://review-service:3002
       ORDER_URL: http://order-service:3003
+      JWT_SECRET: ${GATEWAY_JWT_SECRET:-}
+      JWT_ISSUER: ${GATEWAY_JWT_ISSUER:-toko-hakim-gateway}
+      JWT_EXPIRES_IN: ${GATEWAY_JWT_EXPIRES_IN:-15m}
     depends_on:
       - product-service
       - cart-service

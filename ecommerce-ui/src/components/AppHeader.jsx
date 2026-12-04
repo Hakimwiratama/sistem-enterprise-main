@@ -1,14 +1,25 @@
+import { useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import useStore from '../context/useStore.js'
+import useAuth from '../context/useAuth.js'
 
-const USER_OPTIONS = [1, 2, 3, 4, 5]
-
-export default function AppHeader({ cartQuantity, userId, onUserChange }) {
+export default function AppHeader({ cartQuantity }) {
   const { accessClaims } = useStore()
+  const { user, logout } = useAuth()
   const [searchParams, setSearchParams] = useSearchParams()
   const location = useLocation()
   const navigate = useNavigate()
   const search = searchParams.get('q') ?? ''
+  const [accountOpen, setAccountOpen] = useState(false)
+
+  function handleLogout() {
+    const confirmed = window.confirm('Apakah Anda yakin ingin logout dari akun ini?')
+    if (!confirmed) return
+
+    setAccountOpen(false)
+    logout()
+    navigate('/login', { replace: true })
+  }
 
   function updateSearch(value) {
     const nextParams = new URLSearchParams(searchParams)
@@ -69,24 +80,52 @@ export default function AppHeader({ cartQuantity, userId, onUserChange }) {
             aria-label={`Buka keranjang, ${cartQuantity} item`}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" />
-              <circle cx="10" cy="20" r="1" />
-              <circle cx="18" cy="20" r="1" />
+              <path d="M3 5h2l2.2 10.1a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 9H6" />
+              <circle cx="9.5" cy="20" r="1.2" />
+              <circle cx="17.5" cy="20" r="1.2" />
             </svg>
             <span>Keranjang</span>
             {cartQuantity > 0 && <span className="cart-count">{cartQuantity}</span>}
           </NavLink>
-          <label className="user-chip" title="Mode demo tanpa autentikasi">
-            <span className="user-avatar">S</span>
-            <span>Pengguna</span>
-            <select
-              aria-label="Pilih pengguna demo"
-              value={userId}
-              onChange={(event) => onUserChange(event.target.value)}
-            >
-              {USER_OPTIONS.map((id) => <option value={id} key={id}>{id}</option>)}
-            </select>
-          </label>
+          {user ? (
+            <div className="account-menu">
+              <button
+                type="button"
+                className="user-chip"
+                onClick={() => setAccountOpen((current) => !current)}
+                aria-expanded={accountOpen}
+                aria-haspopup="dialog"
+                title="Informasi akun"
+              >
+                <span className="user-avatar">{user.name?.charAt(0).toUpperCase()}</span>
+                <span>{user.name}</span>
+              </button>
+              {accountOpen && (
+                <div className="account-panel" role="dialog" aria-label="Informasi akun">
+                  <div className="account-profile">
+                    <span className="account-avatar">{user.name?.charAt(0).toUpperCase()}</span>
+                    <div>
+                      <strong>{user.name}</strong>
+                      <span>@{user.username}</span>
+                    </div>
+                  </div>
+                  <div className="account-detail">
+                    <span>ID pengguna</span>
+                    <strong>{user.id}</strong>
+                  </div>
+                  <div className="account-detail">
+                    <span>Peran</span>
+                    <strong>{user.role === 'admin' ? 'Administrator' : 'Pelanggan'}</strong>
+                  </div>
+                  <button type="button" className="account-logout" onClick={handleLogout}>
+                    Logout
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
+            <NavLink className="user-chip" to="/login">Masuk</NavLink>
+          )}
         </nav>
       </header>
     </>

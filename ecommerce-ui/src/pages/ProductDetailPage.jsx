@@ -82,7 +82,11 @@ export default function ProductDetailPage() {
                   onClick={() => addToCart(product.data)}
                 >
                   {busyActions[`add-${product.data.id}`] ? 'Menambahkan...' : 'Tambah ke keranjang'}
-                  <span>↗</span>
+                  <svg className="detail-add-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 5h2l2.2 10.1a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 9H6" />
+                    <circle cx="9.5" cy="20" r="1.2" />
+                    <circle cx="17.5" cy="20" r="1.2" />
+                  </svg>
                 </button>
               </div>
             </article>

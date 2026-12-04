@@ -1,0 +1,23 @@
+[
+  {
+    "id": 4,
+    "username": "penggunabaru",
+    "name": "Pengguna Baru",
+    "role": "customer",
+    "passwordHash": "$2b$10$dypLjqz957J0fnuHDaxi1.EZd2oOlObXvhWsqbIJSEP7MjRKFbYz."
+  },
+  {
+    "id": 5,
+    "username": "ujikuat",
+    "name": "Uji Kuat",
+    "role": "customer",
+    "passwordHash": "$2b$10$3RIwU4ZQ9T9L7BzbB.ILYuzyoMhOw8Gma2fI9Lu7rjfURyxaI8K/K"
+  },
+  {
+    "id": 6,
+    "username": "hakimwiratama4@gmail.com",
+    "name": "hakim wiratama",
+    "role": "customer",
+    "passwordHash": "$2b$10$My.aUAyIjfgcIR/hDZrKVOhjGokISRvtN82ycKhSfiu5HmGrR.nSe"
+  }
+]

@@ -247,6 +247,94 @@ button:disabled {
   font-size: 11px;
 }
 
+.account-menu {
+  position: relative;
+}
+
+.account-menu .user-chip {
+  padding: 0 0 0 17px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: transparent;
+  cursor: pointer;
+}
+
+.account-panel {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 18px);
+  right: 0;
+  width: 238px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: #fff;
+  box-shadow: 0 12px 28px rgb(65 72 62 / 12%);
+}
+
+.account-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--line);
+}
+
+.account-profile div {
+  display: grid;
+  gap: 2px;
+}
+
+.account-profile strong {
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.account-profile span {
+  color: #858b81;
+  font-size: 10px;
+}
+
+.account-avatar {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--green);
+  font-family: var(--serif);
+  font-size: 17px;
+}
+
+.account-detail {
+  display: flex;
+  justify-content: space-between;
+  padding: 11px 0 0;
+  color: #858b81;
+  font-size: 10px;
+}
+
+.account-detail strong {
+  color: var(--ink);
+  font-size: 10px;
+}
+
+.account-logout {
+  width: 100%;
+  margin-top: 14px;
+  padding: 9px 12px;
+  border: 1px solid #d9b0a6;
+  color: #934d3d;
+  background: #fffafa;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.account-logout:hover {
+  background: #f7ebe7;
+}
+
 .user-chip select {
   max-width: 46px;
   padding: 3px 4px;
@@ -725,6 +813,17 @@ button:disabled {
 
 .add-button span {
   font-size: 16px;
+}
+
+.add-button-icon,
+.detail-add-icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
 }
 
 .product-skeleton {
@@ -2295,6 +2394,45 @@ button:disabled {
   font-size: 12px;
 }
 
+.password-input {
+  position: relative;
+  width: 100%;
+}
+
+.password-input input {
+  padding-right: 48px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  border: 0;
+  color: #747b71;
+  background: transparent;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.password-toggle:hover,
+.password-toggle:focus-visible {
+  color: var(--green);
+}
+
+.password-toggle svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
 .manage-access code {
   color: var(--green);
   font-size: 10px;
@@ -2347,6 +2485,59 @@ button:disabled {
 .form-error {
   color: #9a493b;
   font-size: 10px;
+}
+
+.form-success {
+  color: #557158;
+  padding: 10px 12px;
+  border: 1px solid #ccd9cc;
+  background: #f4f7f2;
+  font-size: 11px;
+}
+
+.password-strength {
+  display: grid;
+  gap: 7px;
+  color: #858b81;
+  font-size: 10px;
+}
+
+.password-strength strong {
+  color: #52594f;
+}
+
+.password-strength-bar {
+  height: 5px;
+  background: #e8ebe4;
+}
+
+.password-strength-bar span {
+  display: block;
+  height: 100%;
+  width: 20%;
+  background: #b96a5b;
+}
+
+.password-medium .password-strength-bar span {
+  width: 60%;
+  background: #c59a45;
+}
+
+.password-strong .password-strength-bar span {
+  width: 100%;
+  background: #557158;
+}
+
+.password-strength ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 12px;
+  margin: 0;
+  padding-left: 16px;
+}
+
+.password-strength li.is-met {
+  color: #557158;
 }
 
 .form-actions {
