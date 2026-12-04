@@ -13,10 +13,25 @@ const PRODUCT_URL = process.env.PRODUCT_URL ?? 'http://localhost:3000'
 const CART_URL = process.env.CART_URL ?? 'http://localhost:3001'
 const REVIEW_URL = process.env.REVIEW_URL ?? 'http://localhost:3002'
 const ORDER_URL = process.env.ORDER_URL ?? 'http://localhost:3003'
+const allowedOrigins = (process.env.CORS_ORIGINS ?? '')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean)
+
+if (process.env.NODE_ENV === 'production' && allowedOrigins.length === 0) {
+  throw new Error('CORS_ORIGINS wajib diatur di lingkungan production.')
+}
 
 const app = express()
 
-app.use(cors())
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
+      return callback(null, true)
+    }
+    return callback(null, false)
+  },
+}))
 app.use(express.json({ limit: '10mb' }))
 
 const loginLimiter = rateLimit({

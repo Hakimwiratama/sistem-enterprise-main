@@ -30,6 +30,10 @@ async function updateProduct(id, product) {
     return getProductById(id);
 }
 
+async function updateProductImage(id, image) {
+    await pool.query('UPDATE products SET image = ? WHERE id = ?', [image, id]);
+}
+
 //hapus product berdasarkan id
 async function deleteProduct(id) {
     const [result] = await pool.query('DELETE FROM products WHERE id = ?', [id]);
@@ -41,5 +45,6 @@ module.exports = {
     getProductById,
     createProduct,
     updateProduct,
+    updateProductImage,
     deleteProduct
 };

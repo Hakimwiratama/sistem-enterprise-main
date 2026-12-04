@@ -147,6 +147,14 @@ sebelum demo skenario tersebut. Perubahan harga setelah order juga dapat
 diverifikasi secara manual: ubah harga lewat `PUT /products/{id}`, lalu ambil
 ulang order dan pastikan snapshot harga tetap sama.
 
+## Deployment online
+
+Untuk memakai satu katalog dan penyimpanan foto bersama dari komputer maupun
+ponsel, deploy API dan database ke layanan online serta gunakan Cloudflare R2
+untuk foto. Langkah pembuatan layanan, konfigurasi variable, dan pemindahan
+katalog lokal tersedia di [CLOUD-HOSTING.md](./CLOUD-HOSTING.md). GitHub hanya
+menyimpan kode; perubahan produk dari admin tersimpan di database online.
+
 ## Struktur dan keterbatasan
 
 Order Service memisahkan routes, Form Request, controller, service bisnis,

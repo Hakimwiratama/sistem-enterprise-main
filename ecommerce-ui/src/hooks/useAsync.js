@@ -9,9 +9,11 @@ export default function useAsync(loader, { key, initialData }) {
     error: null,
   })
 
-  const reload = useCallback(async () => {
+  const reload = useCallback(async ({ silent = false } = {}) => {
     const currentRequestId = ++requestId.current
-    setState((current) => ({ ...current, loading: true, error: null }))
+    if (!silent) {
+      setState((current) => ({ ...current, loading: true, error: null }))
+    }
 
     try {
       const data = await loader()
