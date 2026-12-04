@@ -2,7 +2,9 @@ import bcrypt from 'bcryptjs'
 import fs from 'node:fs'
 import path from 'node:path'
 
-const CUSTOM_USERS_FILE = path.join(process.cwd(), 'users.json')
+const CUSTOM_USERS_FILE = process.env.GATEWAY_USERS_FILE
+  ? path.resolve(process.env.GATEWAY_USERS_FILE)
+  : path.join(process.cwd(), 'users.json')
 
 export const users = [
   {
@@ -30,6 +32,8 @@ export const users = [
 
 function loadCustomUsers() {
   try {
+    const directory = path.dirname(CUSTOM_USERS_FILE)
+    fs.mkdirSync(directory, { recursive: true })
     if (!fs.existsSync(CUSTOM_USERS_FILE)) return
     const saved = JSON.parse(fs.readFileSync(CUSTOM_USERS_FILE, 'utf8'))
     if (!Array.isArray(saved)) return
@@ -90,6 +94,7 @@ export async function registerUser({ username, name, password }) {
   users.push(user)
 
   const customUsers = users.filter((item) => ![1, 2, 3].includes(item.id))
+  fs.mkdirSync(path.dirname(CUSTOM_USERS_FILE), { recursive: true })
   fs.writeFileSync(CUSTOM_USERS_FILE, JSON.stringify(customUsers, null, 2))
 
   return { user, status: 201 }

@@ -115,7 +115,7 @@ export default function AppHeader({ cartQuantity }) {
                   </div>
                   <div className="account-detail">
                     <span>Peran</span>
-                    <strong>{user.role === 'admin' ? 'Administrator' : 'Pelanggan'}</strong>
+                    <strong>{user.role === 'admin' ? 'Administrator' : user.role === 'seller' ? 'Penjual' : 'Pelanggan'}</strong>
                   </div>
                   <button type="button" className="account-logout" onClick={handleLogout}>
                     Logout

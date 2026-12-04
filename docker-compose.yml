@@ -10,9 +10,9 @@ services:
       DB_PASSWORD: password
       DB_NAME: productdb
       PRODUCT_UPLOAD_DIR: /app/uploads
-      JWT_SECRET: ${PRODUCT_JWT_SECRET:-}
-      JWT_ISSUER: ${PRODUCT_JWT_ISSUER:-}
-      JWT_AUDIENCE: ${PRODUCT_JWT_AUDIENCE:-}
+      JWT_SECRET: ${GATEWAY_JWT_SECRET:-dev-gateway-secret-change-me-32bytes}
+      JWT_ISSUER: ${GATEWAY_JWT_ISSUER:-toko-hakim-gateway}
+      JWT_AUDIENCE: ${GATEWAY_JWT_AUDIENCE:-toko-hakim-client}
     volumes:
       - product-image-data:/app/uploads
     depends_on:
@@ -98,9 +98,13 @@ services:
       CART_URL: http://cart-service:3001
       REVIEW_URL: http://review-service:3002
       ORDER_URL: http://order-service:3003
-      JWT_SECRET: ${GATEWAY_JWT_SECRET:-}
+      JWT_SECRET: ${GATEWAY_JWT_SECRET:-dev-gateway-secret-change-me-32bytes}
       JWT_ISSUER: ${GATEWAY_JWT_ISSUER:-toko-hakim-gateway}
-      JWT_EXPIRES_IN: ${GATEWAY_JWT_EXPIRES_IN:-15m}
+      JWT_AUDIENCE: ${GATEWAY_JWT_AUDIENCE:-toko-hakim-client}
+      JWT_EXPIRES_IN: ${GATEWAY_JWT_EXPIRES_IN:-7d}
+      GATEWAY_USERS_FILE: /app/data/users.json
+    volumes:
+      - gateway-user-data:/app/data
     depends_on:
       - product-service
       - cart-service
@@ -196,3 +200,4 @@ volumes:
   review-db-data:
   product-db-data:
   product-image-data:
+  gateway-user-data:

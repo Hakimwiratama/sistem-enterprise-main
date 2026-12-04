@@ -3,8 +3,9 @@ import bcrypt from 'bcryptjs'
 import { findUserByUsername } from './users.js'
 
 const JWT_SECRET = process.env.JWT_SECRET
-const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN ?? '15m'
+const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN ?? '7d'
 const JWT_ISSUER = process.env.JWT_ISSUER ?? 'toko-hakim-gateway'
+const JWT_AUDIENCE = process.env.JWT_AUDIENCE ?? 'toko-hakim-client'
 
 function requireSecret() {
   if (!JWT_SECRET) {
@@ -24,6 +25,7 @@ export function createToken(user) {
       subject: String(user.id),
       expiresIn: JWT_EXPIRES_IN,
       issuer: JWT_ISSUER,
+      audience: JWT_AUDIENCE,
     },
   )
 }
@@ -31,6 +33,7 @@ export function createToken(user) {
 export function verifyToken(token) {
   return jwt.verify(token, requireSecret(), {
     issuer: JWT_ISSUER,
+    audience: JWT_AUDIENCE,
   })
 }
 
