@@ -2,10 +2,6 @@ import { createContext, useCallback, useEffect, useMemo, useState } from 'react'
 
 export const AuthContext = createContext(null)
 
-const authApiUrl = import.meta.env.VITE_API_URL
-  ? `${import.meta.env.VITE_API_URL.replace(/\/+$/, '')}/auth`
-  : '/api/auth'
-
 export default function AuthProvider({ children }) {
   const [token, setToken] = useState(() => window.localStorage.getItem('token') ?? '')
   const [user, setUser] = useState(null)
@@ -25,7 +21,7 @@ export default function AuthProvider({ children }) {
       return () => { active = false }
     }
 
-    fetch(`${authApiUrl}/me`, {
+    fetch('/api/auth/me', {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then(async (response) => {
@@ -55,7 +51,7 @@ export default function AuthProvider({ children }) {
   }, [clearSession])
 
   const login = useCallback(async (username, password) => {
-    const response = await fetch(`${authApiUrl}/login`, {
+    const response = await fetch('/api/auth/login', {
       method: 'POST',
       headers: {
         Accept: 'application/json',
@@ -73,7 +69,7 @@ export default function AuthProvider({ children }) {
   }, [])
 
   const register = useCallback(async ({ name, username, password }) => {
-    const response = await fetch(`${authApiUrl}/register`, {
+    const response = await fetch('/api/auth/register', {
       method: 'POST',
       headers: {
         Accept: 'application/json',

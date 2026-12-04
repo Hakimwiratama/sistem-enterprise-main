@@ -147,13 +147,23 @@ sebelum demo skenario tersebut. Perubahan harga setelah order juga dapat
 diverifikasi secara manual: ubah harga lewat `PUT /products/{id}`, lalu ambil
 ulang order dan pastikan snapshot harga tetap sama.
 
-## Deployment online
+## Menyimpan katalog admin ke GitHub
 
-Untuk memakai satu katalog dan penyimpanan foto bersama dari komputer maupun
-ponsel, deploy API dan database ke layanan online serta gunakan Cloudflare R2
-untuk foto. Langkah pembuatan layanan, konfigurasi variable, dan pemindahan
-katalog lokal tersedia di [CLOUD-HOSTING.md](./CLOUD-HOSTING.md). GitHub hanya
-menyimpan kode; perubahan produk dari admin tersimpan di database online.
+Jika katalog lokal ingin dimasukkan ke repository, jalankan aplikasi terlebih
+dahulu, lalu dari folder `product-service` jalankan:
+
+```sh
+npm run export:catalog
+```
+
+Exporter mengambil data produk dan foto dari Product API, lalu memperbarui
+`database/catalog.json`, `database/catalog-images/`, dan `database/init.sql`.
+Periksa perubahan tersebut, kemudian commit dan push ke GitHub. Export tidak
+melakukan commit atau push otomatis.
+
+Saat database MySQL baru dibuat, `init.sql` memuat snapshot katalog dan Product
+Service menyalin foto seed ke folder upload tanpa menimpa foto yang sudah ada.
+Database Docker yang sudah berisi data tidak di-reset atau ditimpa.
 
 ## Struktur dan keterbatasan
 

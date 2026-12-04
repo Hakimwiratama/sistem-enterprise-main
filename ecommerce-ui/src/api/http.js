@@ -9,14 +9,11 @@ export class ApiError extends Error {
   }
 }
 
-const apiUrl = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, '')
-const localApi = `${window.location.origin}/api`
-
 export const services = {
-  product: apiUrl || `${localApi}/product`,
-  cart: apiUrl || `${localApi}/cart`,
-  review: apiUrl || `${localApi}/review`,
-  order: apiUrl || `${localApi}/order`,
+  product: `${window.location.origin}/api/product`,
+  cart: `${window.location.origin}/api/cart`,
+  review: `${window.location.origin}/api/review`,
+  order: `${window.location.origin}/api/order`,
 }
 
 export async function request(baseUrl, path, {

@@ -1,6 +1,10 @@
 const productModel = require('../models/productModel');
+const crypto = require('node:crypto');
+const fs = require('node:fs/promises');
+const path = require('node:path');
 const { canManageProduct } = require('../middleware/productAuthorization');
-const { removeImage, storeImage } = require('../services/productImageStorage');
+
+const UPLOAD_DIRECTORY = process.env.PRODUCT_UPLOAD_DIR || path.join(__dirname, '..', 'uploads');
 
 function parseId(value) {
     const id = Number(value);
@@ -32,7 +36,19 @@ async function saveImage(file) {
         throw error;
     }
 
-    return storeImage(file.buffer, detected);
+    await fs.mkdir(UPLOAD_DIRECTORY, { recursive: true });
+    const filename = `${crypto.randomUUID()}.${detected.extension}`;
+    await fs.writeFile(path.join(UPLOAD_DIRECTORY, filename), file.buffer, { flag: 'wx' });
+    return `/uploads/${filename}`;
+}
+
+async function removeImage(image) {
+    if (typeof image !== 'string') return;
+    const match = /^\/uploads\/([a-f0-9-]+)\.(png|jpg|webp)$/.exec(image);
+    if (!match) return;
+    await fs.unlink(path.join(UPLOAD_DIRECTORY, path.basename(image))).catch((error) => {
+        if (error.code !== 'ENOENT') throw error;
+    });
 }
 
 function validateProduct(body) {
